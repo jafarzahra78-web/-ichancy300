@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>ICHANCY300 | Golden Tree</title>
+<style>
+:root{--gold:#ffd66b;--gold2:#a96a18;--purple:#210b48;--violet:#6d28a8;--ink:#10051f}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#fff;font-family:Arial,Tahoma,sans-serif;background:radial-gradient(ellipse at 50% 15%,#7837a8 0,#35105f 42%,#10051f 100%);padding:12px}
+.app{max-width:520px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:8px 4px;color:var(--gold);font-weight:bold;letter-spacing:1px}.brand{font-size:20px;text-shadow:0 0 12px #ffcf59}.pill{border:1px solid #d9a943;border-radius:20px;padding:7px 12px;background:#260d45}
+h1{text-align:center;color:#ffe39b;font-size:25px;margin:8px 0 2px;text-shadow:0 2px 12px #ffad32}.sub{text-align:center;color:#e7c9ff;font-size:11px;letter-spacing:3px;margin-bottom:12px}
+.machine{border:4px solid #dba53e;border-radius:20px;padding:9px;background:linear-gradient(145deg,#6c3290,#210b45 60%,#4d1d75);box-shadow:0 0 0 2px #6b3c14,0 0 25px #e5a43b88,inset 0 0 18px #f8d57c55}
+.reels{min-height:244px;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:7px;background:linear-gradient(#18072c,#35105a);border:2px solid #f2c45b;border-radius:12px}
+.reel{height:224px;overflow:hidden;border-radius:7px;background:linear-gradient(90deg,#fff2 0,#fff0 20%,#0002 100%),linear-gradient(#fff4,#fff0 20%,#fff1);border:1px solid #f7d77b;display:flex;flex-direction:column;justify-content:space-around;align-items:center;position:relative}
+.reel:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 30%,#fff2 50%,transparent 70%)}
+.symbol{height:33.33%;width:100%;display:grid;place-items:center;font-size:39px;filter:drop-shadow(0 3px 3px #170622);border-bottom:1px solid #fff2;position:relative;z-index:1}
+.symbol svg{width:48px;height:48px;filter:drop-shadow(0 3px 2px #170622)}
+.reel.spinning .symbol{animation:blurspin .11s linear infinite;filter:blur(1px)}
+@keyframes blurspin{0%{transform:translateY(-18px) scale(.92);opacity:.55}50%{transform:translateY(0) scale(1.06);opacity:1}100%{transform:translateY(18px) scale(.92);opacity:.65}}
+.paylines{display:flex;justify-content:center;gap:5px;flex-wrap:wrap;margin:8px 0}.line{font-size:10px;color:#ffe3a0;border:1px solid #b77d31;border-radius:10px;padding:4px 7px;background:#210b43}
+.controls{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:8px;margin-top:10px}.control{border:1px solid #f5d276;border-radius:11px;background:linear-gradient(#6f3a9b,#35105b);color:white;padding:10px 5px;font-weight:bold}.control small{display:block;color:#f5d98d;font-size:10px;margin-top:4px}
+.spin{background:linear-gradient(#ffe79a,#d28a25);color:#351044;font-size:18px;box-shadow:0 3px 0 #8d5014}.spin:disabled{opacity:.55}
+.balance{display:flex;justify-content:space-between;align-items:center;margin:10px 0;padding:10px 13px;border-radius:12px;background:#17072d;border:1px solid #a97836;color:#ffe3a0}
+.status{text-align:center;min-height:23px;color:#ffe9a7;font-weight:bold;margin:7px}
+.bottom{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.bottom button{font-size:12px;padding:9px 3px}
+.log{margin-top:10px;background:#17072d;border:1px solid #70418d;border-radius:10px;padding:9px;color:#d9c4eb;font-size:11px;min-height:35px}
+@media(max-width:380px){.reel{height:190px}.symbol{font-size:32px}.symbol svg{width:40px;height:40px}.machine{padding:6px}.reels{gap:3px;padding:5px}}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="top"><span class="brand">✦ ICHANCY300 ✦</span><span class="pill">GOLDEN GROVE</span></div>
+ <h1>THE GOLDEN TREE</h1><div class="sub">✧ LUCK • FRUIT • GOLD ✧</div>
+ <div class="machine">
+  <div class="reels" id="reels"><div class="reel"><div class="symbol">🍒</div><div class="symbol">🍋</div><div class="symbol">🌳</div></div>
+  <div class="reel"><div class="symbol">🍇</div><div class="symbol">🔔</div><div class="symbol">🍉</div></div>
+  <div class="reel"><div class="symbol">7</div><div class="symbol">🍒</div><div class="symbol">🍊</div></div>
+  <div class="reel"><div class="symbol">🍋</div><div class="symbol">🌳</div><div class="symbol">🎁</div></div>
+  <div class="reel"><div class="symbol">🍉</div><div class="symbol">🍇</div><div class="symbol">🔔</div></div></div>
+  <div class="paylines"><span class="line">10 PAY LINES</span><span class="line">WILD ✦ TREE</span><span class="line">BONUS ✦ FREE SPINS</span></div>
+ </div>
+ <div class="balance"><span>الرصيد: <b id="balance">1000</b> ✦</span><span>الرهان: <b id="bet">3</b> ✦</span></div>
+ <div class="controls">
+  <button class="control" id="minus">−<small>تقليل الرهان</small></button>
+  <button class="control spin" id="spin">SPIN<br><small>ابدأ اللعب</small></button>
+  <button class="control" id="plus">+<small>زيادة الرهان</small></button>
+ </div>
+ <div class="status" id="status">حظاً سعيداً!</div>
+ <div class="bottom">
+  <button class="control" id="auto">تدوير تلقائي</button>
+  <button class="control" id="sound">الصوت: تشغيل</button>
+  <button class="control" id="bonus">الجولات المجانية: 0</button>
+ </div>
+ <div class="log" id="log">آخر نتيجة: —</div>
+</div>
+<script>
+const symbols=['🍒','🍋','🍇','🍉','🍊','🔔','7','🌳','🎁'];
+const weights=[17,17,15,13,12,9,7,6,4];
+const paylines=[
+ [[1,1,1,1,1]], // placeholder replaced below
+];
+const lines=[
+ [1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2],
+ [0,0,1,2,2],[2,2,1,0,0],[1,0,0,0,1],[1,2,2,2,1],[0,1,1,1,2]
+];
+let board=[],balance=1000,bet=3,bets=[3,6,12,15,30],free=0,sound=true,auto=false,ctx;
+const reels=document.getElementById('reels');
+function pick(){let n=Math.random()*weights.reduce((a,b)=>a+b,0);for(let i=0;i<symbols.length;i++){n-=weights[i];if(n<=0)return i}return 0}
+function draw(){reels.innerHTML='';for(let c=0;c<5;c++){let col=document.createElement('div');col.className='reel';for(let r=0;r<3;r++){let el=document.createElement('div');el.className='symbol';el.textContent=symbols[board[c][r]];col.appendChild(el)}reels.appendChild(col)}}
+function tone(freq,duration=.08,type='sine'){if(!sound)return;try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();let o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.045,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+duration);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+duration)}catch(e){}}
+function init(){board=Array.from({length:5},()=>[pick(),pick(),pick()]);draw();update()}
+function update(){document.getElementById('balance').textContent=balance;document.getElementById('bet').textContent=bet;document.getElementById('bonus').textContent='الجولات المجانية: '+free}
+function evaluate(){let total=0,wins=[];for(let i=0;i<lines.length;i++){let seq=lines[i].map((row,c)=>board[c][row]);let target=seq.find(x=>x!==7&&x!==8);if(target===undefined)continue;let count=0;for(let x of seq){if(x===target||x===7)count++;else break}if(count>=3){let mult=count===3?2:count===4?5:12;total+=bet*mult;wins.push('خط '+(i+1)+' ×'+mult)}}let bonusCount=board.flat().filter(x=>x===8).length;if(bonusCount>=3){free+=5;tone(880,.3,'triangle')}return {total,wins}}
+async function spin(){
+ if(document.getElementById('spin').disabled)return;
+ if(free===0&&balance<bet){document.getElementById('status').textContent='الرصيد غير كافٍ';return}
+ if(free>0)free--;else balance-=bet;
+ update();
+ const cols=[...reels.children];
+ const timers=[];
+ document.getElementById('spin').disabled=true;
+ document.getElementById('status').textContent='البكرات تدور...';
+ cols.forEach((col,i)=>{
+   col.classList.add('spinning');
+   const cells=[...col.querySelectorAll('.symbol')];
+   timers[i]=setInterval(()=>{
+     cells.forEach(cell=>{cell.textContent=symbols[pick()]});
+     tone(150+i*28,.045,'square');
+   },65);
+ });
+ const final=Array.from({length:5},()=>[pick(),pick(),pick()]);
+ for(let i=0;i<5;i++){
+   await new Promise(resolve=>setTimeout(resolve,850+i*330));
+   clearInterval(timers[i]);
+   cols[i].classList.remove('spinning');
+   for(let r=0;r<3;r++) cols[i].children[r].textContent=symbols[final[i][r]];
+   tone(300+i*65,.16,'triangle');
+ }
+ board=final;
+ const result=evaluate();
+ balance+=result.total;
+ update();
+ document.getElementById('status').textContent=result.total?'ربحت '+result.total+' ✦':'حظ أوفر بالمرة الجاية';
+ document.getElementById('log').textContent='آخر نتيجة: '+(result.wins.join('، ')||'لا يوجد ربح')+(free?' | لديك '+free+' جولات مجانية':'');
+ if(result.total)tone(720,.25,'triangle');
+ document.getElementById('spin').disabled=false;
+ if(auto&&balance>=bet)spin();
+}
+document.getElementById('spin').onclick=spin;
+document.getElementById('minus').onclick=()=>{let i=bets.indexOf(bet);bet=bets[Math.max(0,i-1)];update()};
+document.getElementById('plus').onclick=()=>{let i=bets.indexOf(bet);bet=bets[Math.min(bets.length-1,i+1)];update()};
+document.getElementById('sound').onclick=e=>{sound=!sound;e.target.textContent='الصوت: '+(sound?'تشغيل':'إيقاف');if(sound)tone(550)};
+document.getElementById('auto').onclick=e=>{auto=!auto;e.target.textContent=auto?'إيقاف التلقائي':'تدوير تلقائي';if(auto)spin()};
+try { init(); } catch (err) {
+  document.getElementById('status').textContent = 'اللعبة جاهزة للعرض';
+  console.error(err);
+}
+</script>
+</body></html>
