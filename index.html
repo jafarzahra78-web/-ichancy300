@@ -4,320 +4,171 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ICHANCY300</title>
-
 <style>
 *{box-sizing:border-box}
 body{
-margin:0;
-background:#071426;
-color:white;
+margin:0;background:#080d1b;color:white;
 font-family:Arial,sans-serif;
 }
 header{
-background:#102744;
-padding:17px;
-display:flex;
-justify-content:space-between;
-align-items:center;
-border-bottom:1px solid #244366;
+background:#111b32;padding:18px;
+display:flex;justify-content:space-between;
+align-items:center;border-bottom:1px solid #273858;
 }
-.logo{
-font-size:25px;
-font-weight:bold;
-color:#32aaff;
-}
-.balance{
-background:#193b60;
-padding:10px 15px;
-border-radius:12px;
-}
+.logo{font-size:25px;font-weight:bold;color:#e9bd52}
+.balance{background:#202e49;padding:10px 14px;border-radius:12px}
 .container{padding:15px}
 .banner{
-background:linear-gradient(120deg,#07529a,#102744,#35166a);
-padding:35px 15px;
-border-radius:18px;
-text-align:center;
-margin-bottom:20px;
+background:linear-gradient(120deg,#182d50,#75531b);
+border-radius:18px;padding:25px 18px;
+text-align:center;margin-bottom:22px;
 }
-.banner h1{font-size:29px}
-.banner p{color:#c5d9ee}
-.section-title{
-font-size:21px;
-margin:25px 0 15px;
-}
-.categories{
-display:flex;
-gap:10px;
-overflow-x:auto;
-}
-.category{
-background:#173354;
-padding:13px 20px;
-border-radius:12px;
-white-space:nowrap;
-}
+.banner h1{color:#ffd66a;margin:0 0 10px}
+.banner p{color:#eee}
+.section-title{font-size:19px;margin:22px 0 14px}
 .games{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:13px;
+display:grid;grid-template-columns:1fr 1fr;gap:13px
 }
 .game{
-background:#122944;
-border-radius:15px;
-overflow:hidden;
-text-align:center;
-border:1px solid #234263;
+background:#14213b;border:1px solid #293b5d;
+border-radius:16px;overflow:hidden;text-align:center;
 }
-.game-img{
-height:115px;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:48px;
-background:linear-gradient(140deg,#193d68,#42236d);
+.game-art{
+height:120px;display:flex;align-items:center;
+justify-content:center;font-size:65px;
+background:linear-gradient(145deg,#263c60,#111a2d);
 }
-.game h3{font-size:16px}
-.game button{
-background:#087de0;
-color:white;
-border:0;
-padding:10px;
-width:85%;
-margin-bottom:13px;
-border-radius:9px;
-font-weight:bold;
+.game h3{margin:12px 0 8px}
+button{
+background:linear-gradient(90deg,#d4a53c,#ffdf83);
+border:0;border-radius:10px;padding:11px 20px;
+font-weight:bold;color:#171717;margin:8px;
+cursor:pointer;
 }
-button{cursor:pointer}
-.panel{
-background:#122944;
-padding:18px;
-border-radius:15px;
-margin-top:25px;
+.game button{width:85%}
+.game-screen{
+display:none;background:#111d35;
+border:1px solid #34486c;border-radius:18px;
+padding:20px;text-align:center;margin-top:20px;
 }
-input{
-width:100%;
-padding:13px;
-margin:8px 0;
-border-radius:9px;
-border:1px solid #345577;
-background:#091b30;
-color:white;
+.tree{font-size:100px;margin:20px}
+.result{color:#ffd66a;min-height:25px}
+footer{
+text-align:center;padding:25px;color:#8794ad;
+font-size:12px
 }
-.action{
-width:100%;
-padding:13px;
-border:0;
-border-radius:9px;
-background:#087de0;
-color:white;
-font-weight:bold;
-margin-top:8px;
-}
-nav{
-position:fixed;
-bottom:0;
-left:0;
-right:0;
-background:#102744;
-display:flex;
-justify-content:space-around;
-padding:15px 5px;
-border-top:1px solid #294766;
-}
-nav span{font-size:13px}
-main{padding-bottom:85px}
-.hidden{display:none}
-footer{text-align:center;color:#829bb7;padding:25px}
 </style>
 </head>
-
 <body>
 
 <header>
 <div class="logo">ICHANCY300</div>
-<div class="balance">
-رصيدك: <b id="balance">0</b> نقطة
-</div>
+<div class="balance">⭐ رصيدك: <span id="points">0</span></div>
 </header>
 
-<main>
 <div class="container">
 
 <div class="banner">
 <h1>مرحباً بك في ICHANCY300</h1>
-<p>عالم الألعاب والتحديات يبدأ من هنا</p>
+<p>عالم الألعاب والترفيه يبدأ من هنا</p>
 </div>
 
-<h2 class="section-title">🎮 التصنيفات</h2>
-
-<div class="categories">
-<div class="category">🎰 السلوتس</div>
-<div class="category">🎡 الروليت</div>
-<div class="category">🃏 الألعاب السريعة</div>
-<div class="category">⭐ المميزة</div>
-</div>
-
-<h2 class="section-title">🔥 ألعابنا</h2>
+<h2 class="section-title">🎮 الألعاب المميزة</h2>
 
 <div class="games">
 
 <div class="game">
-<div class="game-img">🎰</div>
-<h3>سلوتس تجريبية</h3>
-<button onclick="playSlots()">العب الآن</button>
+<div class="game-art">🌳</div>
+<h3>الشجرة الذهبية</h3>
+<button onclick="openGame('tree')">العب الآن</button>
 </div>
 
 <div class="game">
-<div class="game-img">🎡</div>
-<h3>عجلة الحظ</h3>
-<button onclick="playWheel()">العب الآن</button>
+<div class="game-art">⚡</div>
+<h3>أسطورة زيوس</h3>
+<button onclick="openGame('zeus')">العب الآن</button>
 </div>
 
 <div class="game">
-<div class="game-img">💎</div>
-<h3>تحدي الأرقام</h3>
-<button onclick="playNumber()">العب الآن</button>
+<div class="game-art">💎</div>
+<h3>كنز الجواهر</h3>
+<button onclick="openGame('gems')">العب الآن</button>
 </div>
 
 <div class="game">
-<div class="game-img">🎲</div>
-<h3>النرد</h3>
-<button onclick="playDice()">العب الآن</button>
+<div class="game-art">🎰</div>
+<h3>النجوم</h3>
+<button onclick="openGame('stars')">العب الآن</button>
 </div>
 
 </div>
 
-<div class="panel">
-<h2>👤 حساب اللاعب</h2>
-<p>رصيد النقاط: <b id="accountBalance">0</b></p>
-<p id="message">أهلاً بك في Ichancy300</p>
+<div class="game-screen" id="screen">
+<h2 id="gameTitle"></h2>
+<div class="tree" id="gameIcon">🌳</div>
+<p id="gameDescription"></p>
+<button onclick="play()">ابدأ اللعب</button>
+<div class="result" id="result"></div>
+<button onclick="closeGame()">إغلاق اللعبة</button>
 </div>
 
-<div class="panel">
-<h2>🔐 لوحة الإدارة التجريبية</h2>
-<p>إدارة النقاط الافتراضية</p>
-<input id="playerName" placeholder="اسم اللاعب">
-<input id="points" type="number" placeholder="عدد النقاط">
-<button class="action" onclick="addPoints()">إضافة نقاط</button>
-<button class="action" onclick="removePoints()">خصم نقاط</button>
-<p id="adminMessage"></p>
 </div>
 
 <footer>
-ICHANCY300 © 2026
-<br><br>
-منصة ألعاب ترفيهية بنقاط افتراضية غير قابلة للاستبدال النقدي.
+ICHANCY300 © 2026<br>
+منصة ترفيهية بنقاط افتراضية غير قابلة للتحويل إلى أموال.
 </footer>
 
-</div>
-</main>
-
-<nav>
-<span>🏠 الرئيسية</span>
-<span>🎰 الألعاب</span>
-<span>🎁 المكافآت</span>
-<span>👤 حسابي</span>
-</nav>
-
 <script>
-let balance=Number(localStorage.getItem("ichancy_balance")||0);
+let points=0;
+let currentGame="";
 
-function updateBalance(){
-document.getElementById("balance").innerText=balance;
-document.getElementById("accountBalance").innerText=balance;
-localStorage.setItem("ichancy_balance",balance);
+function openGame(game){
+currentGame=game;
+let titles={
+tree:"الشجرة الذهبية",
+zeus:"أسطورة زيوس",
+gems:"كنز الجواهر",
+stars:"النجوم"
+};
+let icons={
+tree:"🌳",zeus:"⚡",gems:"💎",stars:"🎰"
+};
+let descriptions={
+tree:"اكتشف عالم الشجرة الذهبية.",
+zeus:"ادخل عالم الأساطير.",
+gems:"اكتشف كنوز الجواهر.",
+stars:"استمتع بعالم النجوم."
+};
+document.getElementById("gameTitle").innerText=titles[game];
+document.getElementById("gameIcon").innerText=icons[game];
+document.getElementById("gameDescription").innerText=descriptions[game];
+document.getElementById("result").innerText="";
+document.getElementById("screen").style.display="block";
+document.getElementById("screen").scrollIntoView({behavior:"smooth"});
 }
 
-function play(cost=100){
-if(balance<cost){
-alert("رصيدك غير كافٍ!");
-return false;
-}
-balance-=cost;
-updateBalance();
-return true;
-}
+function play(){
+let icons=["🌟","💎","🍀","👑","⚡","🌳"];
+let first=icons[Math.floor(Math.random()*icons.length)];
+let second=icons[Math.floor(Math.random()*icons.length)];
+let third=icons[Math.floor(Math.random()*icons.length)];
 
-function win(amount){
-balance+=amount;
-updateBalance();
-}
+document.getElementById("gameIcon").innerText=first+" "+second+" "+third;
 
-function playSlots(){
-if(!play())return;
-
-let result=Math.random();
-
-if(result<0.25){
-win(300);
-alert("مبروك! ربحت 300 نقطة 🎉");
+if(first===second && second===third){
+points+=10;
+document.getElementById("result").innerText="رائع! حصلت على 10 نقاط افتراضية 🎉";
 }else{
-alert("حظ أوفر في المرة القادمة!");
-}
-}
-
-function playWheel(){
-if(!play())return;
-
-let prize=[0,50,100,200,500][Math.floor(Math.random()*5)];
-
-if(prize>0){
-win(prize);
-alert("ربحت "+prize+" نقطة!");
-}else{
-alert("لم تربح هذه المرة!");
-}
+document.getElementById("result").innerText="جولة ممتعة! حاول مرة أخرى ✨";
 }
 
-function playNumber(){
-if(!play())return;
-
-let number=Math.floor(Math.random()*5)+1;
-let guess=prompt("اختر رقماً من 1 إلى 5");
-
-if(Number(guess)===number){
-win(400);
-alert("أحسنت! ربحت 400 نقطة");
-}else{
-alert("الرقم الصحيح هو "+number);
-}
+document.getElementById("points").innerText=points;
 }
 
-function playDice(){
-if(!play())return;
-
-let result=Math.floor(Math.random()*6)+1;
-
-if(result>=5){
-win(200);
-alert("ظهر الرقم "+result+" وربحت 200 نقطة");
-}else{
-alert("ظهر الرقم "+result+"، حظ أوفر!");
+function closeGame(){
+document.getElementById("screen").style.display="none";
 }
-}
-
-function addPoints(){
-let amount=Number(document.getElementById("points").value);
-if(!amount||amount<=0)return;
-
-win(amount);
-
-document.getElementById("adminMessage").innerText=
-"تمت إضافة "+amount+" نقطة بنجاح";
-}
-
-function removePoints(){
-let amount=Number(document.getElementById("points").value);
-if(!amount||amount<=0||amount>balance)return;
-
-balance-=amount;
-updateBalance();
-
-document.getElementById("adminMessage").innerText=
-"تم خصم "+amount+" نقطة";
-}
-
-updateBalance();
 </script>
 
 </body>
