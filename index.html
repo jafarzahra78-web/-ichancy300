@@ -2,231 +2,360 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ICHANCY300 | Golden Tree</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ICHANCY300 - Golden Tree</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle,#28315a,#090d20);color:#fff;font-family:Arial,sans-serif;text-align:center;padding:15px}
-.game{max-width:600px;margin:auto;background:#111a32;border:2px solid #d8ae45;border-radius:18px;padding:15px;box-shadow:0 0 25px #000}
-h1{color:#ffd76a;font-size:30px;margin:8px}
-.balance{background:#202c49;padding:12px;border-radius:12px;font-size:20px;margin:12px}
-.board{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;background:#090f20;padding:8px;border:2px solid #bd963e;border-radius:12px}
-.cell{height:82px;display:flex;align-items:center;justify-content:center;background:linear-gradient(#344466,#19243d);border:1px solid #6f613e;border-radius:8px;font-size:35px}
-button,select{border:0;border-radius:9px;padding:12px;margin:5px;font-size:16px;font-weight:bold}
-button{background:linear-gradient(#ffdc77,#bd8727);color:#201707;cursor:pointer}
-button:disabled{opacity:.4}
-.controls{margin-top:12px}
-.info{background:#202c49;border-radius:10px;padding:12px;margin-top:12px;min-height:48px}
-.small{font-size:13px;color:#c5cbe0}
-.paytable{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:15px}
-.paytable div{background:#202c49;padding:8px;border-radius:7px}
-.win{color:#ffe27d;font-weight:bold}
+body{
+ margin:0;min-height:100vh;color:#fff;font-family:Arial;
+ background:radial-gradient(ellipse at top,#7439a4,#251044 55%,#090719);
+}
+.top{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:13px;background:#160d2c;border-bottom:1px solid #c49b43;
+}
+.logo{font-size:22px;font-weight:bold;color:#ffdc82}
+.wallet{background:#33204c;padding:9px 13px;border-radius:20px}
+.wrap{max-width:650px;margin:15px auto;padding:10px}
+.title{text-align:center;color:#ffdc82;font-size:28px;text-shadow:0 0 15px #f9b82c}
+.subtitle{text-align:center;color:#d8c7ed;margin-bottom:15px}
+.machine{
+ padding:12px;border:3px solid #d6a83e;border-radius:18px;
+ background:linear-gradient(145deg,#40166b,#170d32);
+ box-shadow:0 0 25px #000,0 0 18px #a66b22;
+}
+.board{
+ display:grid;grid-template-columns:repeat(5,1fr);gap:5px;
+ padding:8px;background:#100a20;border:2px solid #e3bd62;
+ border-radius:12px;
+}
+.reel{
+ display:grid;grid-template-rows:repeat(3,76px);gap:5px;
+}
+.symbol{
+ display:flex;align-items:center;justify-content:center;
+ font-size:34px;border-radius:8px;
+ background:linear-gradient(#fff0bd,#c18b3b);
+ border:2px solid #f5d47c;color:#24122d;
+ text-shadow:0 2px 3px #fff;
+ box-shadow:inset 0 0 8px #fff;
+}
+.symbol.win{animation:glow .6s infinite alternate}
+@keyframes glow{
+ from{box-shadow:0 0 5px #ffe37a}
+ to{box-shadow:0 0 22px #fff000}
+}
+.controls{
+ text-align:center;margin-top:15px;
+ background:#21143b;border-radius:13px;padding:12px;
+}
+.betrow{display:flex;justify-content:center;align-items:center;gap:15px}
+.betrow button{width:42px;height:38px;font-size:22px}
+.betvalue{font-size:21px;color:#ffdc82;min-width:100px}
+button{
+ border:0;border-radius:10px;padding:11px 15px;
+ font-weight:bold;cursor:pointer;color:#27152c;
+ background:linear-gradient(#ffe9a0,#c38b30);
+}
+button:disabled{opacity:.5}
+.spin{
+ width:105px;height:75px;border-radius:50%;
+ font-size:23px;margin:12px;background:radial-gradient(#fff0a4,#d99a28);
+ border:4px solid #fff0ad;box-shadow:0 0 20px #e6ae3e;
+}
+.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:7px}
+.stats{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px;
+}
+.stat{background:#24143e;padding:11px;border-radius:9px;text-align:center}
+.stat b{display:block;color:#ffdc82;margin-top:5px}
+.message{
+ text-align:center;background:#160e2b;border:1px solid #a77b37;
+ border-radius:10px;padding:13px;margin-top:12px;min-height:45px;
+ color:#ffe18b;font-weight:bold;
+}
+.paytable{
+ margin-top:15px;background:#21143b;padding:12px;border-radius:12px;
+}
+.paytable h3{text-align:center;color:#ffdc82}
+.paygrid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.paygrid div{background:#35214e;padding:8px;border-radius:7px;font-size:14px}
+.small{text-align:center;color:#c9b8dd;font-size:12px;margin:12px}
+@media(max-width:420px){
+ .reel{grid-template-rows:repeat(3,62px)}
+ .symbol{font-size:27px}
+ .title{font-size:24px}
+}
 </style>
 </head>
 <body>
-<div class="game">
-<h1>🌳 GOLDEN TREE 🌳</h1>
-<div class="balance">الرصيد: <span id="balance">1000</span> نقطة</div>
 
-<div class="board" id="board"></div>
+<header class="top">
+ <div class="logo">ICHANCY300</div>
+ <div class="wallet">🪙 <span id="balance">1000</span></div>
+</header>
 
-<div class="controls">
-<div>
-<button onclick="changeBet(-10)">−</button>
-<span>قيمة الجولة: <b id="bet">10</b></span>
-<button onclick="changeBet(10)">+</button>
-</div>
-<button id="spin" onclick="spin()">🎰 تدوير</button>
-<button onclick="buyBonus()">شراء بونص</button>
-<button id="auto" onclick="autoSpin()">تشغيل تلقائي</button>
-</div>
+<div class="wrap">
+ <h1 class="title">🌳 GOLDEN TREE 🌳</h1>
+ <div class="subtitle">GOLDEN TREE</div>
 
-<div class="info" id="message">حظاً سعيداً!</div>
-<div class="small" id="bonus"></div>
+ <div class="machine">
+  <div class="board" id="board"></div>
 
-<h3>جدول الجوائز</h3>
-<div class="paytable">
-<div>🌳 الشجرة: 5 = ×1000</div>
-<div>7️⃣ الرقم 7: 3 = ×150</div>
-<div>🔔 الجرس: 3 = ×60</div>
-<div>🍉 البطيخ: 3 = ×120</div>
-<div>🍇 العنب: 3 = ×120</div>
-<div>🍒 الكرز: 3 = ×30</div>
-<div>🍊 البرتقال: 3 = ×30</div>
-<div>🍋 الليمون: 3 = ×30</div>
-<div>🍑 الخوخ: 3 = ×30</div>
-<div>✨ Scatter: ثلاث رموز = 5 بونص</div>
-</div>
+  <div class="controls">
+   <div class="betrow">
+    <button onclick="changeBet(-1)">−</button>
+    <div class="betvalue">الرهان <b id="bet">3</b></div>
+    <button onclick="changeBet(1)">+</button>
+   </div>
+
+   <button class="spin" id="spin" onclick="spin()">▶</button>
+
+   <div class="actions">
+    <button onclick="toggleSpeed()" id="speed">⚡ السرعة</button>
+    <button onclick="doubleBet()">×2 مضاعفة</button>
+    <button onclick="buyBonus()">شراء بونص</button>
+    <button onclick="toggleAuto()" id="autoBtn">تلقائي</button>
+   </div>
+  </div>
+
+  <div class="stats">
+   <div class="stat">الرصيد<b id="balance2">1000</b></div>
+   <div class="stat">آخر ربح<b id="lastWin">0</b></div>
+   <div class="stat">قيمة الرهان<b id="bet2">3</b></div>
+   <div class="stat">جولات البونص<b id="bonus">0</b></div>
+  </div>
+
+  <div class="message" id="message">حظاً سعيداً!</div>
+
+  <div class="paytable">
+   <h3>جدول الجوائز</h3>
+   <div class="paygrid">
+    <div>🌳 الشجرة: 5 رموز × 1000</div>
+    <div>7️⃣ الرقم 7: × 15 / 75 / 1500</div>
+    <div>🔔 الجرس: × 6 / 12 / 60</div>
+    <div>🍉 البطيخ: × 12 / 36 / 210</div>
+    <div>🍇 العنب: × 12 / 36 / 210</div>
+    <div>🍒 الكرز: × 3 / 9 / 45</div>
+    <div>🍊 البرتقال: × 3 / 9 / 45</div>
+    <div>🍋 الليمون: × 3 / 9 / 45</div>
+    <div>🍑 الخوخ: × 3 / 9 / 45</div>
+    <div>✨ ثلاثة Scatter: خمس جولات بونص</div>
+   </div>
+  </div>
+ </div>
+ <div class="small">ICHANCY300</div>
 </div>
 
 <script>
 const symbols=[
- {e:"🌳",id:"W",p:[0,0,0,0,1000]},
- {e:"7️⃣",id:"7",p:[0,0,150,750,15000]},
- {e:"🔔",id:"G",p:[0,0,60,120,600]},
- {e:"🍉",id:"A",p:[0,0,120,360,2100]},
- {e:"🍇",id:"B",p:[0,0,120,360,2100]},
- {e:"🍒",id:"C",p:[0,0,30,90,450]},
- {e:"🍊",id:"D",p:[0,0,30,90,450]},
- {e:"🍋",id:"E",p:[0,0,30,90,450]},
- {e:"🍑",id:"F",p:[0,0,30,90,450]},
- {e:"✨",id:"S",p:[0,0,0,0,0]}
+ {id:"W",e:"🌳",p:[0,0,0,0,1000]},
+ {id:"7",e:"7️⃣",p:[0,0,15,75,1500]},
+ {id:"G",e:"🔔",p:[0,0,6,12,60]},
+ {id:"A",e:"🍉",p:[0,0,12,36,210]},
+ {id:"B",e:"🍇",p:[0,0,12,36,210]},
+ {id:"C",e:"🍒",p:[0,0,3,9,45]},
+ {id:"D",e:"🍊",p:[0,0,3,9,45]},
+ {id:"E",e:"🍋",p:[0,0,3,9,45]},
+ {id:"F",e:"🍑",p:[0,0,3,9,45]},
+ {id:"S",e:"✨",p:[0,0,0,0,0]}
+];
+
+const weights=[
+ ["W",2],["7",5],["G",8],["A",9],["B",9],
+ ["C",13],["D",13],["E",13],["F",13],["S",3]
 ];
 
 const lines=[
-[0,0,0,0,0],
-[1,1,1,1,1],
-[2,2,2,2,2],
-[0,1,2,1,0],
-[2,1,0,1,2],
-[0,0,1,2,2],
-[2,2,1,0,0],
-[1,0,0,0,1],
-[1,2,2,2,1],
-[0,1,1,1,0]
+ [0,0,0,0,0],
+ [1,1,1,1,1],
+ [2,2,2,2,2],
+ [0,1,2,1,0],
+ [2,1,0,1,2],
+ [0,0,1,2,2],
+ [2,2,1,0,0],
+ [1,0,0,0,1],
+ [1,2,2,2,1],
+ [0,1,1,1,0]
 ];
 
-let balance=1000,bet=10,bonusRounds=0,spinning=false,auto=false;
+let balance=Number(localStorage.getItem("gtBalance")||1000);
+let bet=3,bonus=0,busy=false,fast=false,auto=false;
 
 const board=document.getElementById("board");
 
 function randomSymbol(){
- let pool=["7","G","A","B","C","D","E","F","W","S"];
- let weights=[5,8,10,10,12,12,12,12,3,4];
- let total=weights.reduce((a,b)=>a+b,0);
- let r=Math.random()*total;
- for(let i=0;i<pool.length;i++){
-  r-=weights[i];
-  if(r<=0)return symbols.find(s=>s.id===pool[i]);
+ let total=weights.reduce((a,b)=>a+b[1],0);
+ let n=Math.random()*total;
+ for(const [id,w] of weights){
+  n-=w;
+  if(n<=0)return symbols.find(s=>s.id===id);
  }
  return symbols[5];
 }
 
-function makeGrid(){
+function randomGrid(){
  return Array.from({length:3},()=>Array.from({length:5},randomSymbol));
 }
 
 function draw(grid){
  board.innerHTML="";
- for(let r=0;r<3;r++){
-  for(let c=0;c<5;c++){
-   let cell=document.createElement("div");
-   cell.className="cell";
+ for(let c=0;c<5;c++){
+  const reel=document.createElement("div");
+  reel.className="reel";
+  for(let r=0;r<3;r++){
+   const cell=document.createElement("div");
+   cell.className="symbol";
    cell.textContent=grid[r][c].e;
-   board.appendChild(cell);
+   cell.dataset.row=r;
+   cell.dataset.col=c;
+   reel.appendChild(cell);
   }
+  board.appendChild(reel);
  }
 }
 
 function update(){
  document.getElementById("balance").textContent=balance;
+ document.getElementById("balance2").textContent=balance;
  document.getElementById("bet").textContent=bet;
- document.getElementById("bonus").textContent=
- bonusRounds>0?"جولات البونص المتبقية: "+bonusRounds:"";
+ document.getElementById("bet2").textContent=bet;
+ document.getElementById("bonus").textContent=bonus;
+ localStorage.setItem("gtBalance",balance);
 }
 
 function changeBet(n){
- if(spinning)return;
- bet=Math.max(10,Math.min(100,bet+n));
+ if(busy)return;
+ bet=Math.max(3,Math.min(300,bet+n));
  update();
+}
+
+function doubleBet(){
+ if(busy)return;
+ bet=Math.min(300,bet*2);
+ update();
+}
+
+function toggleSpeed(){
+ fast=!fast;
+ document.getElementById("speed").textContent=fast?"⚡ سريع: تشغيل":"⚡ السرعة";
 }
 
 function evaluate(grid){
  let total=0,wins=[];
  for(let i=0;i<lines.length;i++){
-  let line=lines[i];
-  let ids=line.map((row,col)=>grid[row][col].id);
-  let first=ids.find(x=>x!=="W"&&x!=="S");
-  if(!first)continue;
+  const line=lines[i];
+  const ids=line.map((r,c)=>grid[r][c].id);
+  let chosen=ids.find(x=>x!=="W"&&x!=="S");
+  if(!chosen)chosen="W";
   if(ids[0]==="S")continue;
+
   let count=0;
-  for(let id of ids){
-   if(id===first||id==="W")count++;
+  for(const id of ids){
+   if(id===chosen||id==="W")count++;
    else break;
   }
+
   if(count>=3){
-   let sym=symbols.find(s=>s.id===first);
-   let prize=sym.p[count-1]*bet;
-   total+=prize;
-   wins.push("الخط "+(i+1)+" : "+prize);
+   const sym=symbols.find(s=>s.id===chosen);
+   const prize=sym.p[count-1]*bet;
+   if(prize>0){
+    total+=prize;
+    wins.push({line:i+1,prize,rows:line});
+   }
   }
  }
  return {total,wins};
 }
 
+function highlight(wins){
+ document.querySelectorAll(".symbol").forEach(x=>x.classList.remove("win"));
+ for(const w of wins){
+  w.rows.forEach((r,c)=>{
+   const cell=document.querySelector(
+    `.symbol[data-row="${r}"][data-col="${c}"]`
+   );
+   if(cell)cell.classList.add("win");
+  });
+ }
+}
+
 async function spin(){
- if(spinning)return;
- let free=bonusRounds>0;
+ if(busy)return;
+ const free=bonus>0;
  if(!free&&balance<bet){
-  document.getElementById("message").textContent="رصيدك لا يكفي!";
+  document.getElementById("message").textContent="الرصيد غير كافٍ";
+  auto=false;
   return;
  }
- spinning=true;
+
+ busy=true;
  document.getElementById("spin").disabled=true;
- if(free)bonusRounds--;
+ if(free)bonus--;
  else balance-=bet;
  update();
 
- let grid=makeGrid();
- for(let i=0;i<12;i++){
-  draw(makeGrid());
-  await new Promise(resolve=>setTimeout(resolve,75));
+ let grid=randomGrid();
+ const delay=fast?35:85;
+ for(let i=0;i<14;i++){
+  draw(randomGrid());
+  await new Promise(r=>setTimeout(r,delay));
  }
  draw(grid);
 
- let result=evaluate(grid);
- let scatter=grid.flat().filter(s=>s.id==="S").length;
- if(scatter>=3){
-  bonusRounds+=5;
- }
- let trees=grid.flat().filter(s=>s.id==="W").length;
- let treeWin=trees===15?bet*1000:0;
- let winnings=result.total+treeWin;
- balance+=winnings;
+ const result=evaluate(grid);
+ const scatter=grid.flat().filter(s=>s.id==="S").length;
+ if(scatter>=3)bonus+=5;
 
- let msg=[];
- if(result.wins.length)msg.push(result.wins.join(" | "));
- if(treeWin)msg.push("🌳 الشجرة الذهبية الكاملة! "+treeWin);
- if(scatter>=3)msg.push("✨ ربحت 5 جولات بونص!");
- if(!msg.length)msg.push("لا يوجد فوز هذه المرة");
- msg.push("إجمالي الربح: "+winnings);
+ const treeCount=grid.flat().filter(s=>s.id==="W").length;
+ const treePrize=treeCount===15?bet*1000:0;
+ const win=result.total+treePrize;
 
- document.getElementById("message").innerHTML=msg.join("<br>");
+ balance+=win;
+ document.getElementById("lastWin").textContent=win;
+ highlight(result.wins);
+
+ let text=[];
+ if(result.wins.length)text.push("الخطوط الرابحة: "+result.wins.map(x=>x.line).join("، "));
+ if(treePrize)text.push("🌳 الشجرة الذهبية الكبرى!");
+ if(scatter>=3)text.push("✨ ربحت 5 جولات بونص");
+ if(!win&&!scatter)text.push("لم يحالفك الحظ هذه المرة");
+ text.push("الربح: "+win+" نقطة");
+
+ document.getElementById("message").innerHTML=text.join("<br>");
  update();
- spinning=false;
+
+ busy=false;
  document.getElementById("spin").disabled=false;
 
- if(auto){
-  if(balance>=bet||bonusRounds>0){
-   setTimeout(spin,900);
-  }else{
-   auto=false;
-   document.getElementById("auto").textContent="تشغيل تلقائي";
-  }
+ if(auto&&(balance>=bet||bonus>0)){
+  setTimeout(spin,500);
+ }else if(auto){
+  auto=false;
+  document.getElementById("autoBtn").textContent="تلقائي";
  }
 }
 
 function buyBonus(){
- if(spinning)return;
- let cost=bet*50;
+ if(busy)return;
+ const cost=bet*50;
  if(balance<cost){
-  document.getElementById("message").textContent="الرصيد غير كافٍ لشراء البونص";
+  document.getElementById("message").textContent="الرصيد لا يكفي";
   return;
  }
  balance-=cost;
- bonusRounds+=10;
+ bonus+=10;
+ document.getElementById("message").textContent="تمت إضافة 10 جولات بونص";
  update();
- document.getElementById("message").textContent="تم شراء 10 جولات بونص!";
 }
 
-function autoSpin(){
+function toggleAuto(){
  auto=!auto;
- document.getElementById("auto").textContent=
- auto?"إيقاف التلقائي":"تشغيل تلقائي";
+ document.getElementById("autoBtn").textContent=auto?"إيقاف التلقائي":"تلقائي";
  if(auto)spin();
 }
 
-draw(makeGrid());
+draw(randomGrid());
 update();
 </script>
 </body>
