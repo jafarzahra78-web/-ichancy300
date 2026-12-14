@@ -1,36 +1,568 @@
-☰
-✦ ICHANCY300
-✧ 1000
-GOLDEN GROVE
-✦ THE GOLDEN TREE ✦
-اختَر قيمة الرهان وابدأ الجولة
-قيمة الرهان: 3 نقطة
-3
-6
-12
-15
-30
-شراء بونص
-▶
-تلقائي
-⚡ سرعة عادية
-×2 الرهان
-🔊 الصوت
-الرصيد
-1000
-آخر جائزة
-0
-جولات مجانية
-0
-جدول الجوائز — مضاعفات تجريبية
-🌳 الشجرة: بديل للفواكه
-🌳 15 شجرة: ×1000
-7️⃣ الرقم 7: ×15 / ×75 / ×1500
-🔔 الجرس: ×6 / ×12 / ×60
-🍉 البطيخ والعنب: ×12 / ×36 / ×210
-🍒🍊🍋🍑 الفواكه: ×3 / ×9 / ×45
-💠 3 رموز بونص: 5 جولات مجانية
-الربح يبدأ من 3 رموز متتالية
-سجل الجولات
-لا توجد جولات بعد.
-ICHANCY300
+html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden Tree - النموذج البصري 5x3</title>
+    <style>
+        :root {
+            --bg-deep: #110424;
+            --bg-purple: #2b0954;
+            --card-purple: rgba(24, 8, 48, 0.85);
+            --gold-bright: #ffd700;
+            --gold-mid: #f59e0b;
+            --gold-border: #d97706;
+            --green-btn: #22c55e;
+            --text-white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, sans-serif;
+            background: radial-gradient(circle at 50% 35%, #4c1d95 0%, var(--bg-purple) 45%, var(--bg-deep) 100%);
+            color: var(--text-white);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* الشريط العلوي */
+        .top-bar {
+            width: 100%;
+            background: rgba(13, 4, 28, 0.9);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.25);
+        }
+
+        .brand-title {
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: var(--gold-bright);
+            letter-spacing: 0.5px;
+        }
+
+        .info-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--gold-bright);
+            color: var(--gold-bright);
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        /* العنوان الذهبي */
+        .game-header {
+            text-align: center;
+            margin: 14px 0 10px 0;
+        }
+
+        .title-badge {
+            display: inline-block;
+            border: 2px solid var(--gold-bright);
+            background: linear-gradient(180deg, #3b0764 0%, #1e0338 100%);
+            padding: 4px 18px;
+            border-radius: 8px;
+            font-size: 1.35rem;
+            font-weight: 900;
+            color: var(--gold-bright);
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .max-win-text {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: #fde047;
+            text-shadow: 0 0 12px rgba(250, 204, 21, 0.8);
+            margin-top: 4px;
+        }
+
+        /* إطار البكرات 5x3 */
+        .reels-wrapper {
+            width: 95%;
+            max-width: 560px;
+            background: linear-gradient(180deg, #2e1065 0%, #170636 100%);
+            border: 3px solid var(--gold-bright);
+            border-radius: 14px;
+            padding: 10px;
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.5), inset 0 0 20px rgba(0, 0, 0, 0.8);
+            position: relative;
+        }
+
+        .reels-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+            direction: ltr;
+        }
+
+        .reel-col {
+            background: rgba(15, 5, 34, 0.85);
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 6px 4px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .symbol-cell {
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            background: radial-gradient(circle, rgba(88, 28, 135, 0.35) 0%, transparent 75%);
+            border-radius: 6px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        /* تأثير تمدد الشجرة الذهبية على كامل العمود */
+        .expanded-tree {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, #4c1d95 0%, #78350f 50%, #451a03 100%);
+            border: 2px solid var(--gold-bright);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+            animation: popIn 0.3s ease-out;
+        }
+
+        .expanded-tree .tree-icon {
+            font-size: 4.5rem;
+            filter: drop-shadow(0 0 10px #fbbf24);
+        }
+
+        .expanded-tree .mult-badge {
+            background: linear-gradient(180deg, #fef08a 0%, #eab308 100%);
+            color: #422006;
+            font-weight: 900;
+            font-size: 1.3rem;
+            padding: 2px 12px;
+            border-radius: 6px;
+            border: 2px solid #fff;
+            margin-top: 6px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .spinning .symbol-cell {
+            animation: slotBlur 0.09s infinite;
+        }
+
+        @keyframes slotBlur {
+            0% { transform: translateY(-4px); filter: blur(2px); }
+            50% { transform: translateY(4px); filter: blur(2px); }
+            100% { transform: translateY(0); filter: blur(0); }
+        }
+
+        .win-glow {
+            box-shadow: inset 0 0 18px var(--gold-bright), 0 0 12px var(--gold-bright);
+            border: 1px solid var(--gold-bright);
+            transform: scale(1.06);
+        }
+
+        /* شريط النتيجة الأخيرة */
+        .win-banner {
+            margin: 12px 0 8px 0;
+            font-size: 1.05rem;
+            font-weight: bold;
+            color: #fde047;
+            min-height: 24px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        }
+
+        /* أزرار اختيار القيمة السريعة */
+        .quick-bets {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+            width: 95%;
+            max-width: 520px;
+        }
+
+        .q-bet {
+            background: rgba(30, 10, 60, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .q-bet.active, .q-bet:hover {
+            border-color: var(--gold-bright);
+            background: rgba(245, 158, 11, 0.25);
+            color: var(--gold-bright);
+        }
+
+        /* لوحة التحكم الدائرية السفلية */
+        .control-dock {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            margin-bottom: 15px;
+        }
+
+        .side-circle-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(24, 8, 48, 0.9);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .side-circle-btn:hover {
+            border-color: var(--gold-bright);
+            color: var(--gold-bright);
+        }
+
+        .main-spin-btn {
+            width: 82px;
+            height: 82px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #4c1d95, #1e0542);
+            border: 4px solid var(--gold-bright);
+            color: var(--gold-bright);
+            font-size: 2rem;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.1s;
+        }
+
+        .main-spin-btn:active {
+            transform: scale(0.93);
+        }
+
+        .main-spin-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* شريط الرصيد السفلي */
+        .bottom-status {
+            width: 100%;
+            max-width: 560px;
+            background: rgba(13, 4, 28, 0.95);
+            border-top: 1px solid rgba(255, 215, 0, 0.3);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.95rem;
+            margin-top: auto;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .gold-val {
+            color: var(--gold-bright);
+            font-weight: bold;
+        }
+
+        /* نافذة جدول المعلومات */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(9, 2, 20, 0.92);
+            z-index: 50;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .modal-content {
+            background: linear-gradient(180deg, #2e1065 0%, #160633 100%);
+            border: 2px solid var(--gold-bright);
+            border-radius: 14px;
+            width: 100%;
+            max-width: 480px;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .pay-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .pay-card {
+            background: rgba(15, 5, 34, 0.8);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 10px;
+            padding: 10px;
+            font-size: 0.85rem;
+        }
+
+        .pay-card .icon {
+            font-size: 2.2rem;
+يُرجى استخدام الرمز البرمجي بحذر.
+display: block;
+margin-bottom: 4px;
+}
+.close-modal-btn {
+background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+color: #052e16;
+border: 2px solid var(--gold-bright);
+padding: 10px 35px;
+border-radius: 10px;
+font-weight: 900;
+font-size: 1.1rem;
+cursor: pointer;
+margin-top: 10px;
+}
+@media (max-width: 450px) {
+.symbol-cell { height: 64px; font-size: 2.2rem; }
+.main-spin-btn { width: 72px; height: 72px; }
+}
+
+
+⚡ GOLDEN TREE
+i
+GOLDEN TREE
+x20,000
+🍇
+🍊
+🍇
+
+
+🍉
+🍉
+🔔
+
+
+🍉
+🍊
+🫐
+
+
+🔔
+🍉
+🍒
+
+
+🍒
+🍇
+🍇
+
+
+المكسب الأخير: 0 نقطة
+50
+100
+150
+250
+500
+-
+↻
++
+القيمة المختارة: 50
+الرصيد الافتراضي: 10,000
+GOLDEN TREE
+رمز الشجرة الذهبية (🌳) يعمل كـ Expanding Wild يتمدد ليغطي البكرة بالكامل ويضاعف الأرباح بـ (x2, x3, x5, x10).
+7️⃣5x = 150x | 4x = 15x | 3x = 3x
+🍉5x = 42x | 4x = 7x | 3x = 2.4x
+🍇5x = 42x | 4x = 7x | 3x = 2.4x
+🔔5x = 12x | 4x = 2.4x | 3x = 1.2x
+🍒5x = 9x | 4x = 1.8x | 3x = 0.6x
+🍊🍋🫐5x = 9x | 4x = 1.8x | 3x = 0.6x
+تعمل اللعبة بنظام 9 خطوط ربح (أفقية ومتعرجة) من اليسار إلى اليمين.
+العب
+
+let balance = 10000;
+let currentBet = 50;
+let isSpinning = false;
+// الرموز المطابقة للتصميم البصري
+const baseSymbols = ['🍒', '🍊', '🍋', '🫐', '🔔', '🍇', '🍉', '7️⃣'];
+const wildMults =;
+// مضاعفات الرموز
+const payTable = {
+'7️⃣': { 3: 3,   4: 15,  5: 150 },
+'🍉': { 3: 2.4, 4: 7,   5: 42 },
+'🍇': { 3: 2.4, 4: 7,   5: 42 },
+'🔔': { 3: 1.2, 4: 2.4, 5: 12 },
+'🍒': { 3: 0.6, 4: 1.8, 5: 9 },
+'🍊': { 3: 0.6, 4: 1.8, 5: 9 },
+'🍋': { 3: 0.6, 4: 1.8, 5: 9 },
+'🫐': { 3: 0.6, 4: 1.8, 5: 9 }
+};
+// 9 خطوط ربح قياسية
+const paylines = [
+[[1,0], [1,1], [1,2], [1,3], [1,4]], // خط 1: أوسط
+[[0,0], [0,1], [0,2], [0,3], [0,4]], // خط 2: علوي
+[[2,0], [2,1], [2,2], [2,3], [2,4]], // خط 3: سفلي
+[[0,0], [1,1], [2,2], [1,3], [0,4]], // خط 4: V
+[[2,0], [1,1], [0,2], [1,3], [2,4]], // خط 5: V مقلوب
+[[0,0], [0,1], [1,2], [2,3], [2,4]], // خط 6
+[[2,0], [2,1], [1,2], [0,3], [0,4]], // خط 7
+[[1,0], [0,1], [0,2], [0,3], [1,4]], // خط 8
+[[1,0], [2,1], [2,2], [2,3], [1,4]]  // خط 9
+];
+function toggleModal(show) {
+document.getElementById('info-modal').style.display = show ? 'flex' : 'none';
+}
+function setBet(amount, btnEl) {
+if (isSpinning) return;
+currentBet = amount;
+document.getElementById('current-bet').textContent = currentBet;
+document.querySelectorAll('.q-bet').forEach(b => b.classList.remove('active'));
+if (btnEl) btnEl.classList.add('active');
+}
+function changeBetStep(delta) {
+if (isSpinning) return;
+currentBet = Math.max(50, Math.min(2000, currentBet + delta));
+document.getElementById('current-bet').textContent = currentBet;
+document.querySelectorAll('.q-bet').forEach(b => b.classList.remove('active'));
+}
+function startSpin() {
+if (isSpinning) return;
+const banner = document.getElementById('win-banner');
+if (currentBet > balance) {
+banner.style.color = '#f87171';
+banner.textContent = 'الرصيد الافتراضي غير كافٍ!';
+return;
+}
+isSpinning = true;
+document.getElementById('spin-btn').disabled = true;
+banner.style.color = '#fde047';
+banner.textContent = 'جاري التدوير...';
+balance -= currentBet;
+updateUI();
+// تنظيف التمدد والإضاءات السابقة
+document.querySelectorAll('.expanded-tree').forEach(el => el.remove());
+document.querySelectorAll('.symbol-cell').forEach(c => c.classList.remove('win-glow'));
+// تجهيز نتائج الشبكة 3x5 + احتمال ظهور الشجرة الممتدة (Wild)
+const grid = Array.from({ length: 3 }, () =>
+Array.from({ length: 5 }, () => baseSymbols[Math.floor(Math.random() * baseSymbols.length)])
+);
+// تفعيل الشجرة الممتدة بنسبة 20% على الأعمدة الوسطى (1, 2, 3)
+const wildColumns = {};
+for (let col = 1; col <= 3; col++) {
+if (Math.random() < 0.18) {
+const mult = wildMults[Math.floor(Math.random() * wildMults.length)];
+wildColumns[col] = mult;
+grid[0][col] = 'WILD';
+grid[1][col] = 'WILD';
+grid[2][col] = 'WILD';
+}
+}
+// تحريك الأعمدة وإيقافها بالتتابع
+for (let col = 0; col < 5; col++) {
+const colEl = document.getElementById(col-${col});
+colEl.classList.add('spinning');
+const spinTimer = setInterval(() => {
+for (let row = 0; row < 3; row++) {
+document.getElementById(c-${row}-${col}).textContent =
+baseSymbols[Math.floor(Math.random() * baseSymbols.length)];
+}
+}, 75);
+setTimeout(() => {
+clearInterval(spinTimer);
+colEl.classList.remove('spinning');
+if (wildColumns[col]) {
+// إظهار الشجرة الذهبية الممتدة مع المضاعف
+const overlay = document.createElement('div');
+overlay.className = 'expanded-tree';
+overlay.innerHTML = <div class="tree-icon">🌳</div><div class="mult-badge">x${wildColumns[col]}</div>;
+colEl.appendChild(overlay);
+} else {
+for (let row = 0; row < 3; row++) {
+document.getElementById(c-${row}-${col}).textContent = grid[row][col];
+}
+}
+if (col === 4) {
+calculateWinnings(grid, wildColumns);
+isSpinning = false;
+document.getElementById('spin-btn').disabled = false;
+}
+}, 550 + col * 180);
+}
+}
+function calculateWinnings(grid, wildColumns) {
+let totalWin = 0;
+const winCells = new Set();
+paylines.forEach(line => {
+let targetSymbol = null;
+let count = 0;
+let lineMultiplier = 1;
+for (let i = 0; i < line.length; i++) {
+const [r, c] = line[i];
+const sym = grid[r][c];
+if (sym === 'WILD') {
+count++;
+lineMultiplier *= wildColumns[c];
+} else if (targetSymbol === null) {
+targetSymbol = sym;
+count++;
+} else if (sym === targetSymbol) {
+count++;
+} else {
+break;
+}
+}
+if (count >= 3 && targetSymbol) {
+const baseMult = payTable[targetSymbol][count];
+const win = Math.floor(currentBet * baseMult * lineMultiplier);
+totalWin += win;
+for (let i = 0; i < count; i++) {
+winCells.add(c-${line[i][0]}-${line[i][1]});
+}
+}
+});
+const banner = document.getElementById('win-banner');
+if (totalWin > 0) {
+balance += totalWin;
+updateUI();
+winCells.forEach(id => document.getElementById(id).classList.add('win-glow'));
+banner.style.color = '#4ade80';
+banner.textContent = المكسب الأخير: ${totalWin.toLocaleString()} نقطة! ✨;
+} else {
+banner.style.color = '#e9d5ff';
+banner.textContent = 'المكسب الأخير: 0 نقطة';
+}
+}
+function updateUI() {
+document.getElementById('balance').textContent = balance.toLocaleString();
+}
